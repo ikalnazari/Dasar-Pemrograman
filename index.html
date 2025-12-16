@@ -1,0 +1,95 @@
+# app.py
+from flask import Flask, render_template
+
+app = Flask(__name__)
+
+@app.route("/")
+def index():
+    return render_template("index.html")
+
+if __name__ == "__main__":
+    app.run(debug=True)
+
+<!-- templates/base.html -->
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}Money Management{% endblock %}</title>
+  <link href="https://unpkg.com/@picocss/pico@1.5.10/css/pico.min.css" rel="stylesheet">
+  <style>
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+    .card { padding: 1rem; background: #f9f9f9; border-radius: 8px; }
+    .right { text-align: right; }
+  </style>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul>
+        <li><strong>Money Management</strong></li>
+      </ul>
+      <ul>
+        <li><a href="/">Dashboard</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">
+    <small>&copy; 2025 Money Management App</small>
+  </footer>
+</body>
+</html>
+
+<!-- templates/index.html -->
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h2>Ringkasan Keuangan</h2>
+<div class="grid-3">
+  <div class="card">
+    <h4>Saldo Kas</h4>
+    <p class="right">Rp 43.227.601</p>
+  </div>
+  <div class="card">
+    <h4>Pemasukan</h4>
+    <p class="right">Rp 53.500.000</p>
+  </div>
+  <div class="card">
+    <h4>Pengeluaran</h4>
+    <p class="right">Rp 10.332.399</p>
+  </div>
+</div>
+
+<h3>Transaksi Terbaru</h3>
+<table>
+  <thead>
+    <tr><th>Tanggal</th><th>Kategori</th><th>Jumlah</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>24 April 2020</td><td>Belanja</td><td>-Rp 699.000</td></tr>
+    <tr><td>24 April 2020</td><td>Makanan & Minuman</td><td>-Rp 80.000</td></tr>
+    <tr><td>20 April 2020</td><td>Bunga</td><td>+Rp 8.000.000</td></tr>
+  </tbody>
+</table>
+
+<h3>Tagihan Aktif</h3>
+<ul>
+  <li>Internet - Rp 200.000 (Jatuh tempo: 25 April 2020)</li>
+  <li>Asuransi - Rp 3.000.000 (Jatuh tempo: 25 April 2020)</li>
+</ul>
+
+<h3>Distribusi Pengeluaran</h3>
+<ul>
+  <li>Keluarga: Rp 4.500.000 (44%)</li>
+  <li>Makanan & Minuman: Rp 4.132.000 (40%)</li>
+  <li>Tagihan & Utilitas: Rp 1.000.000 (10%)</li>
+  <li>Belanja: Rp 699.000 (6%)</li>
+</ul>
+{% endblock %}
